@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Erika Fashion · Analýza zahraničních trhů</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --border: #e2e5ed;
+  --text: #1a1a2e;
+  --text-sec: #4a5568;
+  --text-muted: #9ca3af;
+  --accent: #AE821F;
+  --accent-dim: rgba(174,130,31,0.08);
+  --pos: #2e7d32;
+  --neg: #d32f2f;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+/* LOGIN */
+.login-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg);
+  z-index: 9999; display: flex; align-items: flex-start; justify-content: center; padding: 48px 24px; overflow-y: auto; }
+.login-card { background: #fff; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  padding: 40px 36px; width: 100%; max-width: 420px; text-align: center; margin: auto 0; }
+.login-brand { display: block; text-decoration: none; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.login-brand:hover .login-brand-text { color: var(--accent); }
+.login-logo { height: 36px; display: block; margin: 0 auto 6px; }
+.login-brand-text { display: block; font-size: 10px; color: var(--text-muted); letter-spacing: 0.2px; transition: color .15s; }
+.login-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.login-subtitle { font-size: 14px; color: var(--text-sec); margin-bottom: 24px; }
+.login-form { display: flex; flex-direction: column; gap: 12px; }
+.login-form input { font-family: inherit; font-size: 14px; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: 0; background: var(--bg); color: var(--text); outline: none; transition: border-color .15s; }
+.login-form input:focus { border-color: var(--accent); background: #fff; }
+.login-form button { font-family: inherit; font-size: 14px; font-weight: 600; padding: 12px 20px;
+  background: var(--accent); color: #fff; border: none; border-radius: 0; cursor: pointer; transition: background .15s; }
+.login-form button:hover { background: #8c6818; }
+.login-error { margin-top: 14px; font-size: 13px; color: var(--neg); }
+body.locked { overflow: hidden; }
+body.locked > *:not(#loginOverlay):not(script) { display: none !important; }
+
+.header { background: var(--card); border-bottom: 1px solid var(--border); padding: 28px 0; }
+.header-inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.header-logo { height: 36px; flex-shrink: 0; }
+.header-text { flex: 1; }
+.header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); }
+.header-text p { font-size: 14px; color: var(--text-sec); margin-top: 2px; }
+.header-badge { font-size: 11px; color: var(--text-sec); padding: 6px 12px; background: var(--accent-dim);
+  border-left: 2px solid var(--accent); }
+
+main.container { padding-top: 32px; padding-bottom: 32px; }
+h2 { font-size: 20px; font-weight: 700; color: var(--text); margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 14px 0 10px; }
+.note { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+.subtitle { color: var(--text-sec); margin-bottom: 8px; font-size: 14px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+.kpi { background: var(--card); padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.kpi-value { font-size: 22px; font-weight: 700; color: var(--text); }
+.kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px; }
+
+.card { background: var(--card); border: 1px solid var(--border); padding: 20px; margin: 16px 0; box-shadow: var(--shadow); }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+th { background: var(--text); color: #fff; padding: 10px 8px; text-align: left; font-weight: 600; font-size: 12px; }
+td { padding: 8px; border-bottom: 1px solid var(--border); }
+tr:hover td { background: var(--accent-dim); }
+.sortable-th { cursor: pointer; user-select: none; }
+.sortable-th:hover { background: #2a2a40; }
+.sortable-th::after { content: " ↕"; opacity: 0.4; font-size: 10px; }
+.sortable-th.sorted-asc::after { content: " ↑"; opacity: 1; color: #AE821F; }
+.sortable-th.sorted-desc::after { content: " ↓"; opacity: 1; color: #AE821F; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+.score-high { background: rgba(46, 125, 50, 0.18); color: #1b5e20; font-weight: 600; text-align: center; }
+.score-mid { background: rgba(245, 158, 11, 0.18); color: #92400e; font-weight: 600; text-align: center; }
+.score-low { background: rgba(211, 47, 47, 0.15); color: #b71c1c; font-weight: 600; text-align: center; }
+td.center { text-align: center; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.country-card { background: var(--card); border: 1px solid var(--border); padding: 20px; box-shadow: var(--shadow); }
+.country-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.country-name { font-size: 16px; font-weight: 700; }
+.country-score { font-size: 12px; color: var(--text-sec); background: var(--accent-dim); border-left: 2px solid var(--accent); padding: 4px 10px; white-space: nowrap; }
+.country-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+.pm-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; margin: 10px 0 4px; }
+.pm-title.plus { color: var(--pos); }
+.pm-title.minus { color: var(--neg); }
+ul.pm { list-style: none; }
+ul.pm li { font-size: 13px; color: var(--text-sec); padding: 3px 0 3px 18px; position: relative; }
+ul.pm.plus li::before { content: "+"; position: absolute; left: 2px; color: var(--pos); font-weight: 700; }
+ul.pm.minus li::before { content: "−"; position: absolute; left: 2px; color: var(--neg); font-weight: 700; }
+
+.brief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.brief-item { background: var(--card); border: 1px solid var(--border); padding: 14px; }
+.brief-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.brief-value { font-size: 13px; color: var(--text); margin-top: 4px; }
+
+ol.steps { margin-left: 20px; }
+ol.steps li { font-size: 13px; color: var(--text-sec); padding: 4px 0; }
+ol.steps li strong { color: var(--text); }
+
+.warn { background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; padding: 12px 16px; font-size: 13px; color: var(--text-sec); margin: 12px 0; }
+
+footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 11px;
+  border-top: 1px solid var(--border); background: var(--card); margin-top: 32px; }
+@media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="locked">
+
+<!-- LOGIN OVERLAY -->
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-card">
+    <a href="https://patrikpilous.cz" target="_blank" rel="noopener" class="login-brand">
+      <img src="https://patrikpilous.cz/wp-content/uploads/2021/05/PP212-e1676225077530.png" alt="Patrik Pilous" class="login-logo">
+      <span class="login-brand-text">Patrik Pilous · Marketingový stratég a SEO konzultant</span>
+    </a>
+    <h2 class="login-title">Analýza zahraničních trhů</h2>
+    <p class="login-subtitle">Pro vstup zadejte přístupové údaje</p>
+    <form id="loginForm" class="login-form">
+      <input type="text" id="loginUser" placeholder="Přihlašovací jméno" autocomplete="username" autocapitalize="none" autofocus>
+      <input type="password" id="loginPassword" placeholder="Heslo" autocomplete="current-password">
+      <button type="submit">Vstoupit</button>
+    </form>
+    <p class="login-error" id="loginError" style="display:none">Nesprávné přihlašovací údaje. Zkuste to znovu.</p>
+  </div>
+</div>
+
+<header class="header">
+<div class="container">
+  <div class="header-inner">
+    <img src="https://cdn.myshoptet.com/usr/www.erikafashion.cz/user/logos/logo-erikafashion.svg" alt="Erika Fashion" class="header-logo">
+    <div class="header-text">
+      <h1>Analýza zahraničních trhů</h1>
+      <p>Prioritizace 7 kandidátských zemí pro expanzi z CZ/SK</p>
+    </div>
+    <span class="header-badge">Fáze 1 · vstupní data · 9. 7. 2026</span>
+  </div>
+</div>
+</header>
+
+<main class="container">
+
+<h2>Zadání</h2>
+<div class="brief-grid">
+  <div class="brief-item"><div class="brief-label">Výstup</div><div class="brief-value">Prioritizace trhů (go/no-go pořadí), 7 kandidátů</div></div>
+  <div class="brief-item"><div class="brief-label">Kanály</div><div class="brief-value">Plný mix — SEO, PPC, srovnávače; Meta je klíčová</div></div>
+  <div class="brief-item"><div class="brief-label">Platforma</div><div class="brief-value">Shoptet jazyková mutace per trh</div></div>
+  <div class="brief-item"><div class="brief-label">Značky</div><div class="brief-value">Bez distribučních a licenčních omezení</div></div>
+  <div class="brief-item"><div class="brief-label">Logistika</div><div class="brief-value">Přeshraniční doprava i vratky vyřešeny</div></div>
+  <div class="brief-item"><div class="brief-label">Zákaznický servis</div><div class="brief-value">Jen CZ/SK + EN → jazyk podpory = nákladová položka každého trhu</div></div>
+</div>
+
+<h2>Kde už dnes web sbírá prokliky</h2>
+<p class="subtitle">Google Search Console, erikafashion.cz, 07/2025–06/2026</p>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-value">341,8 tis.</div><div class="kpi-label">Prokliky celkem</div></div>
+  <div class="kpi"><div class="kpi-value">323,8 tis.</div><div class="kpi-label">Česko (94,7 %)</div></div>
+  <div class="kpi"><div class="kpi-value">18,0 tis.</div><div class="kpi-label">Zahraničí (5,3 %)</div></div>
+  <div class="kpi"><div class="kpi-value">5,2 tis.</div><div class="kpi-label">DACH — nejsilnější zahraniční region</div></div>
+</div>
+<div class="warn"><strong>Pozor na interpretaci:</strong> prokliky z Německa, Rakouska a Švýcarska na .cz doméně jsou převážně česká diaspora hledající česky. Dokazují, že klientka umí prodat přes hranice, ne lokální poptávku v němčině. Maďarsko a Rumunsko mají signál nulový logicky — bez lokální mutace tam .cz web nemá co chytat.</div>
+
+<div class="card">
+<table id="gscTable">
+<thead><tr>
+  <th>Země</th>
+  <th class="sortable-th numeric" data-col="1" data-type="num">GSC prokliky (12 měs.)</th>
+  <th class="sortable-th numeric" data-col="2" data-type="num">Podíl na celku</th>
+  <th class="sortable-th numeric" data-col="3" data-type="num">Ahrefs org. traffic / měs.</th>
+  <th class="sortable-th numeric" data-col="4" data-type="num">Ahrefs org. keywords</th>
+</tr></thead>
+<tbody>
+  <tr><td>Česko</td><td class="numeric" data-v="323814">323 814</td><td class="numeric" data-v="94.74">94,74 %</td><td class="numeric" data-v="89065">89 065</td><td class="numeric" data-v="6429">6 429</td></tr>
+  <tr><td>Slovensko</td><td class="numeric" data-v="2936">2 936</td><td class="numeric" data-v="0.86">0,86 %</td><td class="numeric" data-v="244">244</td><td class="numeric" data-v="36">36</td></tr>
+  <tr><td>Německo</td><td class="numeric" data-v="2601">2 601</td><td class="numeric" data-v="0.76">0,76 %</td><td class="numeric" data-v="138">138</td><td class="numeric" data-v="11">11</td></tr>
+  <tr><td>Rakousko</td><td class="numeric" data-v="1930">1 930</td><td class="numeric" data-v="0.56">0,56 %</td><td class="numeric" data-v="120">120</td><td class="numeric" data-v="3">3</td></tr>
+  <tr><td>Itálie</td><td class="numeric" data-v="857">857</td><td class="numeric" data-v="0.25">0,25 %</td><td class="numeric" data-v="59">59</td><td class="numeric" data-v="2">2</td></tr>
+  <tr><td>Polsko</td><td class="numeric" data-v="746">746</td><td class="numeric" data-v="0.22">0,22 %</td><td class="numeric" data-v="2">2</td><td class="numeric" data-v="3">3</td></tr>
+  <tr><td>Švýcarsko</td><td class="numeric" data-v="712">712</td><td class="numeric" data-v="0.21">0,21 %</td><td class="numeric" data-v="0">0</td><td class="numeric" data-v="0">0</td></tr>
+  <tr><td>Chorvatsko</td><td class="numeric" data-v="661">661</td><td class="numeric" data-v="0.19">0,19 %</td><td class="numeric" data-v="0">0</td><td class="numeric" data-v="0">0</td></tr>
+  <tr><td>Španělsko</td><td class="numeric" data-v="630">630</td><td class="numeric" data-v="0.18">0,18 %</td><td class="numeric" data-v="44">44</td><td class="numeric" data-v="2">2</td></tr>
+  <tr><td>Velká Británie</td><td class="numeric" data-v="593">593</td><td class="numeric" data-v="0.17">0,17 %</td><td class="numeric" data-v="6">6</td><td class="numeric" data-v="1">1</td></tr>
+  <tr><td>Maďarsko</td><td class="numeric" data-v="230">230</td><td class="numeric" data-v="0.07">0,07 %</td><td class="numeric" data-v="0">0</td><td class="numeric" data-v="0">0</td></tr>
+  <tr><td>Slovinsko</td><td class="numeric" data-v="92">92</td><td class="numeric" data-v="0.03">0,03 %</td><td class="numeric" data-v="0">0</td><td class="numeric" data-v="0">0</td></tr>
+  <tr><td>Rumunsko</td><td class="numeric" data-v="66">66</td><td class="numeric" data-v="0.02">0,02 %</td><td class="numeric" data-v="0">0</td><td class="numeric" data-v="0">0</td></tr>
+</tbody>
+</table>
+<p class="note">Zdroj: GSC přes Ahrefs (projekt Erikafashion), Ahrefs Site Explorer k 07/2026. SK čísla jsou jen z .cz property — slovenská mutace má vlastní GSC.</p>
+</div>
+
+<h2>Předběžný scoring kandidátů</h2>
+<p class="subtitle">Škála 1–5, vyšší = lepší pro vstup. Váhy zatím 1:1 — fáze 2 doplní tvrdá data (hledanost kategorií, síla konkurence, CPM benchmarky) a scoring zpřesní.</p>
+<div class="card">
+<table id="scoreTable">
+<thead><tr>
+  <th>Země</th>
+  <th class="sortable-th" data-col="1" data-type="num">Signál z dat</th>
+  <th class="sortable-th" data-col="2" data-type="num">Velikost trhu</th>
+  <th class="sortable-th" data-col="3" data-type="num">Konkurence (5 = slabá)</th>
+  <th class="sortable-th" data-col="4" data-type="num">Náklady na vstup</th>
+  <th class="sortable-th" data-col="5" data-type="num">Logistika</th>
+  <th class="sortable-th" data-col="6" data-type="num">Meta CPM (5 = levné)</th>
+  <th class="sortable-th" data-col="7" data-type="num">Celkem / 30</th>
+</tr></thead>
+<tbody>
+  <tr><td><strong>Polsko</strong></td><td class="center" data-v="2">2</td><td class="center" data-v="5">5</td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="5">5</td><td class="center" data-v="4">4</td><td class="score-high" data-v="20">20</td></tr>
+  <tr><td><strong>Chorvatsko</strong></td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="score-high" data-v="19">19</td></tr>
+  <tr><td><strong>Rumunsko</strong></td><td class="center" data-v="1">1</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="3">3</td><td class="center" data-v="5">5</td><td class="score-mid" data-v="18">18</td></tr>
+  <tr><td><strong>Slovinsko</strong></td><td class="center" data-v="2">2</td><td class="center" data-v="1">1</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="score-mid" data-v="18">18</td></tr>
+  <tr><td><strong>Maďarsko</strong></td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="score-mid" data-v="17">17</td></tr>
+  <tr><td><strong>Rakousko</strong></td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="2">2</td><td class="score-mid" data-v="17">17</td></tr>
+  <tr><td><strong>Německo</strong></td><td class="center" data-v="5">5</td><td class="center" data-v="5">5</td><td class="center" data-v="1">1</td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="1">1</td><td class="score-low" data-v="16">16</td></tr>
+</tbody>
+</table>
+<p class="note">Signál z dat = GSC prokliky z dané země. Náklady na vstup = překlady katalogu, servis v jazyce, právní požadavky. Meta CPM = orientační benchmarky, ověří se ve fázi 2.</p>
+</div>
+
+<h2>Plusy a mínusy per trh</h2>
+<div class="grid-2">
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Polsko</span><span class="country-score">Skóre 20/30 · #1</span></div>
+  <div class="country-meta">38 mil. obyvatel · zlotý · GSC signál 746 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Největší e-commerce trh v regionu, dámská móda masivní kategorie</li>
+    <li>Levná a rychlá logistika z ČR (Packeta/InPost, doručení D+1/D+2)</li>
+    <li>Ceneo jako výkonný srovnávač, dobře funguje pro módu</li>
+    <li>Nízké CPM na Metě oproti západním trhům</li>
+    <li>Shoptet mutace pro PL je zavedená cesta</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Extrémní cenová konkurence — Sinsay, Modivo, Zalando, lokální fast fashion</li>
+    <li>Allegro dominuje e-commerce, samostatný e-shop se prosazuje hůř</li>
+    <li>Polský zákazník je silně cenově citlivý — tlak na marži</li>
+    <li>SEO velmi konkurenční, dlouhá doba návratnosti</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Chorvatsko</span><span class="country-score">Skóre 19/30 · #2</span></div>
+  <div class="country-meta">3,9 mil. obyvatel · euro · GSC signál 661 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Eurozóna — žádné kurzové riziko, jednodušší ceny</li>
+    <li>Slabá lokální e-commerce konkurence v dámské módě</li>
+    <li>Už dnes 661 prokliků bez jakékoli lokalizace</li>
+    <li>Nízké CPM na Metě, levný test trhu</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Malý trh — strop potenciálu nízko</li>
+    <li>Delší doručení z ČR (D+3/D+4), dražší vratky</li>
+    <li>Chorvatština nutná pro web i servis</li>
+    <li>Silná sezónnost spotřeby (turistická ekonomika)</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Rumunsko</span><span class="country-score">Skóre 18/30 · #3</span></div>
+  <div class="country-meta">19 mil. obyvatel · leu · GSC signál 66 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Jeden z nejrychleji rostoucích e-commerce trhů v EU</li>
+    <li>Střední cenový segment módy málo obsazený</li>
+    <li>Nejlevnější CPM na Metě ze všech kandidátů</li>
+    <li>Velký trh — druhý největší v shortlistu po PL/DE</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>eMAG dominance — bez marketplace strategie těžký vstup</li>
+    <li>Kultura dobírky a vysoký podíl nedoručených/odmítnutých zásilek</li>
+    <li>Delší a dražší logistika, komplikovanější vratky</li>
+    <li>Nulový existující signál — vstup na zelené louce</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Slovinsko</span><span class="country-score">Skóre 18/30 · #4</span></div>
+  <div class="country-meta">2,1 mil. obyvatel · euro · GSC signál 92 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Eurozóna + nejvyšší kupní síla z balkánských kandidátů</li>
+    <li>Velmi slabá lokální konkurence v módě</li>
+    <li>Solidní logistické napojení (GLS/Packeta)</li>
+    <li>Levný test — malý rozpočet stačí na viditelnost</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Nejmenší trh z celého shortlistu — strop velmi nízko</li>
+    <li>Slovinština nutná, překlady se na malém trhu hůř vrací</li>
+    <li>Minimální existující signál</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Maďarsko</span><span class="country-score">Skóre 17/30 · #5</span></div>
+  <div class="country-meta">9,6 mil. obyvatel · forint · GSC signál 230 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Klasický druhý krok českých Shoptet e-shopů — ověřená cesta</li>
+    <li>Slabší e-commerce konkurence než PL/DE</li>
+    <li>Árukereső jako funkční srovnávač pro akvizici</li>
+    <li>Levná logistika z ČR (Packeta/GLS)</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Maďarština — nejdražší překlady i servis, nulová přenositelnost</li>
+    <li>Forint kolísá — kurzové riziko v cenotvorbě</li>
+    <li>Nižší kupní síla, tlak na nízké ceny</li>
+    <li>Prakticky nulový existující signál</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Rakousko</span><span class="country-score">Skóre 17/30 · #6</span></div>
+  <div class="country-meta">9,1 mil. obyvatel · euro · GSC signál 1 930 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Vysoká kupní síla + eurozóna</li>
+    <li>Druhý nejsilnější diaspora signál (1 930 prokliků)</li>
+    <li>Blízko — rychlá logistika z ČR</li>
+    <li>Německá mutace obslouží AT i DE současně</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Zákazník očekává západní standard servisu v němčině</li>
+    <li>Konkurence Zalando/About You i zde</li>
+    <li>Drahé CPM na Metě</li>
+    <li>Malý trh na samostatný vstup — dává smysl jen v páru s DE</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Německo</span><span class="country-score">Skóre 16/30 · #7</span></div>
+  <div class="country-meta">84 mil. obyvatel · euro · GSC signál 2 601 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Největší kupní síla a e-commerce trh v EU</li>
+    <li>Nejsilnější existující signál — česká diaspora už dnes nakupuje</li>
+    <li>Idealo a silný srovnávačový ekosystém</li>
+    <li>Klient už má zkušenost s DE trhem přes jiné projekty (i-prema)</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Nejtvrdší konkurence — Zalando, About You, Bonprix na domácí půdě</li>
+    <li>Vratkovost módy v DE nejvyšší v EU (40–50 %) — zabiják marže</li>
+    <li>Právní náročnost: Verpackungsgesetz, impressum, spotřebitelské právo</li>
+    <li>Nejdražší CPM/CPC ze všech kandidátů</li>
+    <li>Perfektní němčina nutná všude — web, servis, právní texty</li>
+  </ul>
+</div>
+
+</div>
+<div class="warn"><strong>Hybridní scénář k zvážení:</strong> diaspora signál z DACH (5,2 tis. prokliků ročně) lze zpeněžit okamžitě bez nové mutace — stačí povolit doručení do DE/AT/CH na stávajícím .cz webu a komunikovat to. Nulové náklady na překlady, otestuje reálnou konverzi zahraničních objednávek.</div>
+
+<h2>Další kroky (fáze 2)</h2>
+<div class="card">
+<ol class="steps">
+  <li><strong>Hledanost kategorií per trh</strong> — Ahrefs objemy pro klíčové kategorie (šaty, společenské šaty, halenky, plus size…) v lokálních jazycích</li>
+  <li><strong>Konkurenční analýza</strong> — kdo dominuje organiku a Metu na každém trhu, síla domén, cenové pozicování</li>
+  <li><strong>Baseline CZ/SK</strong> — obrat, AOV, konverzní poměr z dat objednávek; marže doplní klient</li>
+  <li><strong>Meta CPM benchmarky</strong> — ověřit orientační odhady reálnými čísly per trh</li>
+  <li><strong>Náklady na vstup per trh</strong> — Shoptet mutace, překlady katalogu, servis, srovnávače</li>
+  <li><strong>Finální scoring s váhami</strong> — go/no-go pořadí a doporučení prvního trhu</li>
+</ol>
+</div>
+
+</main>
+
+<footer>Erika Fashion · Analýza zahraničních trhů · Fáze 1 (vstupní data) · 9. 7. 2026 · Zdroje: GSC, Ahrefs · Připravil Patrik Pilous</footer>
+
+<script>
+var ACCESS_USER = 'EF';
+var ACCESS_HASH = 'b6e4bb47f6541f338efd8ceb313603a10b36832fbd7f188427ef044d7e4bfe64';
+var STORAGE_KEY = 'ef-auth-v1';
+
+async function sha256(str) {
+  var buf = new TextEncoder().encode(str);
+  var hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+}
+
+function unlock() {
+  document.body.classList.remove('locked');
+  document.getElementById('loginOverlay').style.display = 'none';
+}
+
+(function initLogin(){
+  if (localStorage.getItem(STORAGE_KEY) === ACCESS_HASH) return unlock();
+  document.getElementById('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPassword').value;
+    var h = await sha256(u + ':' + p);
+    if (u === ACCESS_USER && h === ACCESS_HASH) {
+      localStorage.setItem(STORAGE_KEY, h);
+      unlock();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+      document.getElementById('loginPassword').value = '';
+    }
+  });
+})();
+
+document.querySelectorAll('table').forEach(function(table) {
+  table.querySelectorAll('.sortable-th').forEach(function(th) {
+    th.addEventListener('click', function() {
+      var col = parseInt(th.dataset.col);
+      var tbody = table.querySelector('tbody');
+      var rows = Array.from(tbody.querySelectorAll('tr'));
+      var asc = !th.classList.contains('sorted-desc');
+      table.querySelectorAll('.sortable-th').forEach(function(h) { h.classList.remove('sorted-asc', 'sorted-desc'); });
+      th.classList.add(asc ? 'sorted-desc' : 'sorted-asc');
+      var dir = asc ? -1 : 1;
+      rows.sort(function(a, b) {
+        var av = parseFloat(a.cells[col].dataset.v || a.cells[col].textContent.replace(/[^0-9.,-]/g, '').replace(',', '.')) || 0;
+        var bv = parseFloat(b.cells[col].dataset.v || b.cells[col].textContent.replace(/[^0-9.,-]/g, '').replace(',', '.')) || 0;
+        return (av - bv) * dir;
+      });
+      rows.forEach(function(r) { tbody.appendChild(r); });
+    });
+  });
+});
+</script>
+
+</body>
+</html>
