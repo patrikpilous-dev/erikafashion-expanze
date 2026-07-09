@@ -68,7 +68,7 @@ h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 14px 0 10px;
 .kpi-value { font-size: 22px; font-weight: 700; color: var(--text); }
 .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px; }
 
-.card { background: var(--card); border: 1px solid var(--border); padding: 20px; margin: 16px 0; box-shadow: var(--shadow); }
+.card { background: var(--card); border: 1px solid var(--border); padding: 20px; margin: 16px 0; box-shadow: var(--shadow); overflow-x: auto; }
 
 table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
 th { background: var(--text); color: #fff; padding: 10px 8px; text-align: left; font-weight: 600; font-size: 12px; }
@@ -212,30 +212,31 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); font-size:
   <th class="sortable-th" data-col="6" data-type="num">Meta CPM (5 = levné)</th>
   <th class="sortable-th" data-col="7" data-type="num">Vratkovost (5 = nízká)</th>
   <th class="sortable-th" data-col="8" data-type="num">DPH (5 = nízká)</th>
-  <th class="sortable-th" data-col="9" data-type="num">Celkem / 45</th>
+  <th class="sortable-th" data-col="9" data-type="num">Online útrata za módu (5 = vysoká)</th>
+  <th class="sortable-th" data-col="10" data-type="num">Platby a vratková logistika (5 = příznivé)</th>
+  <th class="sortable-th" data-col="11" data-type="num">Celkem / 55</th>
 </tr></thead>
 <tbody>
-  <tr><td><strong>Polsko</strong></td><td class="center" data-v="2">2</td><td class="center" data-v="5">5</td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="5">5</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="score-high" data-v="26">26</td></tr>
-  <tr><td><strong>Chorvatsko</strong></td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="2">2</td><td class="score-high" data-v="25">25</td></tr>
-  <tr><td><strong>Rumunsko</strong></td><td class="center" data-v="1">1</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="3">3</td><td class="center" data-v="5">5</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="score-high" data-v="25">25</td></tr>
-  <tr><td><strong>Slovinsko</strong></td><td class="center" data-v="2">2</td><td class="center" data-v="1">1</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="score-high" data-v="25">25</td></tr>
-  <tr><td><strong>Rakousko</strong></td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="2">2</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="score-mid" data-v="23">23</td></tr>
-  <tr><td><strong>Maďarsko</strong></td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="1">1</td><td class="score-low" data-v="22">22</td></tr>
-  <tr><td><strong>Německo</strong></td><td class="center" data-v="5">5</td><td class="center" data-v="5">5</td><td class="center" data-v="1">1</td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="1">1</td><td class="center" data-v="1">1</td><td class="center" data-v="5">5</td><td class="score-low" data-v="22">22</td></tr>
+  <tr><td><strong>Polsko</strong></td><td class="center" data-v="2">2</td><td class="center" data-v="5">5</td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="5">5</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="score-high" data-v="33">33</td></tr>
+  <tr><td><strong>Rakousko</strong></td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="2">2</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="5">5</td><td class="center" data-v="4">4</td><td class="score-high" data-v="32">32</td></tr>
+  <tr><td><strong>Slovinsko</strong></td><td class="center" data-v="2">2</td><td class="center" data-v="1">1</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="score-high" data-v="31">31</td></tr>
+  <tr><td><strong>Chorvatsko</strong></td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="2">2</td><td class="center" data-v="2">2</td><td class="center" data-v="3">3</td><td class="score-mid" data-v="30">30</td></tr>
+  <tr><td><strong>Německo</strong></td><td class="center" data-v="5">5</td><td class="center" data-v="5">5</td><td class="center" data-v="1">1</td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="1">1</td><td class="center" data-v="1">1</td><td class="center" data-v="5">5</td><td class="center" data-v="5">5</td><td class="center" data-v="3">3</td><td class="score-mid" data-v="30">30</td></tr>
+  <tr><td><strong>Rumunsko</strong></td><td class="center" data-v="1">1</td><td class="center" data-v="4">4</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="3">3</td><td class="center" data-v="5">5</td><td class="center" data-v="3">3</td><td class="center" data-v="4">4</td><td class="center" data-v="2">2</td><td class="center" data-v="1">1</td><td class="score-low" data-v="28">28</td></tr>
+  <tr><td><strong>Maďarsko</strong></td><td class="center" data-v="1">1</td><td class="center" data-v="3">3</td><td class="center" data-v="3">3</td><td class="center" data-v="2">2</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="4">4</td><td class="center" data-v="1">1</td><td class="center" data-v="2">2</td><td class="center" data-v="2">2</td><td class="score-low" data-v="26">26</td></tr>
 </tbody>
 </table>
 <p class="note">Signál z dat = GSC prokliky z dané země. Náklady na vstup = překlady katalogu, servis v jazyce, právní požadavky. Meta CPM a vratkovost = orientační benchmarky pro fashion e-commerce, ověří se ve fázi 2. Baseline vratkovost Erikafashion v ČR je ~29 % (25 553 vrátek z 88 406 objednávek dle dashboardu objednávek).</p>
 <p class="note"><strong>DPH:</strong> prodej B2C do EU běží přes režim OSS — odvádí se sazba cílové země. Oblečení spadá všude do základní sazby. Při zachování koncové ceny jde každý procentní bod nad českých 21 % přímo z marže: DE 19 % (+2 p. b. k dobru), AT 20 %, RO 21 %, SI 22 %, PL 23 %, HR 25 %, HU 27 % (−6 p. b. z marže).</p>
+<p class="note"><strong>Online útrata za módu:</strong> odhad ročních online výdajů na módu na obyvatele — doplňuje Velikost trhu (ta je absolutní, útrata je per capita a očištěná o kupní sílu). Nejvyšší DACH (AT/DE), střední PL/SI, nízká HR/RO/HU.</p>
+<p class="note"><strong>Platby a vratková logistika:</strong> sloučené kritérium — platební zvyklosti (podíl dobírky → nevyzvednuté a odmítnuté zásilky) + cena a složitost zpáteční přepravy do ČR. Nejlepší PL (BLIK + levné vratky přes paczkomaty) a AT (karty, blízko); nejhorší RO (dominance dobírky, drahé a pomalé vratky).</p>
 </div>
 
 <h3>Kandidáti na další kritéria (fáze 2)</h3>
 <div class="card">
 <ul class="pm plus">
-  <li>Online výdaje na módu na obyvatele — velikost trhu očištěná o kupní sílu</li>
-  <li>Podíl dobírky a platební zvyklosti — dobírka = vyšší podíl nevyzvednutých zásilek (kritické pro RO/HU)</li>
   <li>Kurzové riziko — PL/HU/RO mají vlastní měny, eurozóna (HR/SI/AT/DE) je bez rizika</li>
   <li>Síla marketplace vs. vlastní e-shop — Allegro (PL) a eMAG (RO) mohou být levnější vstup než mutace</li>
-  <li>Náklady vratkové logistiky per trh — cena zpáteční přepravy × očekávaná vratkovost</li>
 </ul>
 </div>
 
@@ -243,7 +244,7 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); font-size:
 <div class="grid-2">
 
 <div class="country-card">
-  <div class="country-head"><span class="country-name">Polsko</span><span class="country-score">Skóre 26/45 · #1</span></div>
+  <div class="country-head"><span class="country-name">Polsko</span><span class="country-score">Skóre 33/55 · #1</span></div>
   <div class="country-meta">38 mil. obyvatel · zlotý · DPH 23 % · vratkovost módy ~25–30 % · GSC signál 746 prokliků</div>
   <div class="pm-title plus">Plusy</div>
   <ul class="pm plus">
@@ -263,45 +264,29 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); font-size:
 </div>
 
 <div class="country-card">
-  <div class="country-head"><span class="country-name">Chorvatsko</span><span class="country-score">Skóre 25/45 · #2</span></div>
-  <div class="country-meta">3,9 mil. obyvatel · euro · DPH 25 % · vratkovost ~15–20 % · GSC signál 661 prokliků</div>
+  <div class="country-head"><span class="country-name">Rakousko</span><span class="country-score">Skóre 32/55 · #2</span></div>
+  <div class="country-meta">9,1 mil. obyvatel · euro · DPH 20 % · vratkovost ~35–45 % · GSC signál 1 930 prokliků</div>
   <div class="pm-title plus">Plusy</div>
   <ul class="pm plus">
-    <li>Eurozóna — žádné kurzové riziko, jednodušší ceny</li>
-    <li>Slabá lokální e-commerce konkurence v dámské módě</li>
-    <li>Už dnes 661 prokliků bez jakékoli lokalizace</li>
-    <li>Nízké CPM na Metě, levný test trhu</li>
+    <li>Vysoká kupní síla + eurozóna — nejvyšší online útrata za módu spolu s DE</li>
+    <li>DPH 20 % — o bod méně než v ČR, mírně pomáhá marži</li>
+    <li>Bezproblémové platby kartou, blízko pro vratkovou logistiku</li>
+    <li>Druhý nejsilnější diaspora signál (1 930 prokliků)</li>
+    <li>Blízko — rychlá logistika z ČR</li>
+    <li>Německá mutace obslouží AT i DE současně</li>
   </ul>
   <div class="pm-title minus">Mínusy</div>
   <ul class="pm minus">
-    <li>Malý trh — strop potenciálu nízko</li>
-    <li>Delší doručení z ČR (D+3/D+4), dražší vratky</li>
-    <li>Chorvatština nutná pro web i servis</li>
-    <li>Silná sezónnost spotřeby (turistická ekonomika)</li>
+    <li>Vysoká vratkovost módy — německy mluvící trhy vrací nejvíc v EU</li>
+    <li>Zákazník očekává západní standard servisu v němčině</li>
+    <li>Konkurence Zalando/About You i zde</li>
+    <li>Drahé CPM na Metě</li>
+    <li>Malý trh na samostatný vstup — dává smysl jen v páru s DE</li>
   </ul>
 </div>
 
 <div class="country-card">
-  <div class="country-head"><span class="country-name">Rumunsko</span><span class="country-score">Skóre 25/45 · #3</span></div>
-  <div class="country-meta">19 mil. obyvatel · leu · DPH 21 % · vratkovost ~15–20 % + dobírková odmítnutí · GSC signál 66 prokliků</div>
-  <div class="pm-title plus">Plusy</div>
-  <ul class="pm plus">
-    <li>Jeden z nejrychleji rostoucích e-commerce trhů v EU</li>
-    <li>Střední cenový segment módy málo obsazený</li>
-    <li>Nejlevnější CPM na Metě ze všech kandidátů</li>
-    <li>Velký trh — druhý největší v shortlistu po PL/DE</li>
-  </ul>
-  <div class="pm-title minus">Mínusy</div>
-  <ul class="pm minus">
-    <li>eMAG dominance — bez marketplace strategie těžký vstup</li>
-    <li>Kultura dobírky a vysoký podíl nedoručených/odmítnutých zásilek</li>
-    <li>Delší a dražší logistika, komplikovanější vratky</li>
-    <li>Nulový existující signál — vstup na zelené louce</li>
-  </ul>
-</div>
-
-<div class="country-card">
-  <div class="country-head"><span class="country-name">Slovinsko</span><span class="country-score">Skóre 25/45 · #4</span></div>
+  <div class="country-head"><span class="country-name">Slovinsko</span><span class="country-score">Skóre 31/55 · #3</span></div>
   <div class="country-meta">2,1 mil. obyvatel · euro · DPH 22 % · vratkovost ~15–20 % · GSC signál 92 prokliků</div>
   <div class="pm-title plus">Plusy</div>
   <ul class="pm plus">
@@ -319,28 +304,68 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); font-size:
 </div>
 
 <div class="country-card">
-  <div class="country-head"><span class="country-name">Rakousko</span><span class="country-score">Skóre 23/45 · #5</span></div>
-  <div class="country-meta">9,1 mil. obyvatel · euro · DPH 20 % · vratkovost ~35–45 % · GSC signál 1 930 prokliků</div>
+  <div class="country-head"><span class="country-name">Chorvatsko</span><span class="country-score">Skóre 30/55 · #4</span></div>
+  <div class="country-meta">3,9 mil. obyvatel · euro · DPH 25 % · vratkovost ~15–20 % · GSC signál 661 prokliků</div>
   <div class="pm-title plus">Plusy</div>
   <ul class="pm plus">
-    <li>Vysoká kupní síla + eurozóna</li>
-    <li>DPH 20 % — o bod méně než v ČR, mírně pomáhá marži</li>
-    <li>Druhý nejsilnější diaspora signál (1 930 prokliků)</li>
-    <li>Blízko — rychlá logistika z ČR</li>
-    <li>Německá mutace obslouží AT i DE současně</li>
+    <li>Eurozóna — žádné kurzové riziko, jednodušší ceny</li>
+    <li>Slabá lokální e-commerce konkurence v dámské módě</li>
+    <li>Už dnes 661 prokliků bez jakékoli lokalizace</li>
+    <li>Nízké CPM na Metě, levný test trhu</li>
   </ul>
   <div class="pm-title minus">Mínusy</div>
   <ul class="pm minus">
-    <li>Vysoká vratkovost módy — německy mluvící trhy vrací nejvíc v EU</li>
-    <li>Zákazník očekává západní standard servisu v němčině</li>
-    <li>Konkurence Zalando/About You i zde</li>
-    <li>Drahé CPM na Metě</li>
-    <li>Malý trh na samostatný vstup — dává smysl jen v páru s DE</li>
+    <li>Malý trh — strop potenciálu nízko, nízká online útrata za módu</li>
+    <li>Delší doručení z ČR (D+3/D+4), dražší vratky</li>
+    <li>Chorvatština nutná pro web i servis</li>
+    <li>Silná sezónnost spotřeby (turistická ekonomika)</li>
   </ul>
 </div>
 
 <div class="country-card">
-  <div class="country-head"><span class="country-name">Maďarsko</span><span class="country-score">Skóre 22/45 · #6</span></div>
+  <div class="country-head"><span class="country-name">Německo</span><span class="country-score">Skóre 30/55 · #5</span></div>
+  <div class="country-meta">84 mil. obyvatel · euro · DPH 19 % · vratkovost 40–50 % · GSC signál 2 601 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Největší kupní síla a e-commerce trh v EU, nejvyšší online útrata za módu</li>
+    <li>Nejnižší DPH ze všech kandidátů (19 %) — +2 p. b. marže vs. ČR</li>
+    <li>Nejsilnější existující signál — česká diaspora už dnes nakupuje</li>
+    <li>Idealo a silný srovnávačový ekosystém</li>
+    <li>Klient už má zkušenost s DE trhem přes jiné projekty (i-prema)</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Nejtvrdší konkurence — Zalando, About You, Bonprix na domácí půdě</li>
+    <li>Vratkovost módy v DE nejvyšší v EU (40–50 %) — zabiják marže</li>
+    <li>Očekávání nákupu na fakturu (Kauf auf Rechnung) — cash flow a riziko neplatičů</li>
+    <li>Právní náročnost: Verpackungsgesetz, impressum, spotřebitelské právo</li>
+    <li>Nejdražší CPM/CPC ze všech kandidátů</li>
+    <li>Perfektní němčina nutná všude — web, servis, právní texty</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Rumunsko</span><span class="country-score">Skóre 28/55 · #6</span></div>
+  <div class="country-meta">19 mil. obyvatel · leu · DPH 21 % · vratkovost ~15–20 % + dobírková odmítnutí · GSC signál 66 prokliků</div>
+  <div class="pm-title plus">Plusy</div>
+  <ul class="pm plus">
+    <li>Jeden z nejrychleji rostoucích e-commerce trhů v EU</li>
+    <li>Střední cenový segment módy málo obsazený</li>
+    <li>Nejlevnější CPM na Metě ze všech kandidátů</li>
+    <li>Velký trh — druhý největší v shortlistu po PL/DE</li>
+  </ul>
+  <div class="pm-title minus">Mínusy</div>
+  <ul class="pm minus">
+    <li>Dominance dobírky — nejhorší platební profil z kandidátů, vysoký podíl nevyzvednutých zásilek</li>
+    <li>eMAG dominance — bez marketplace strategie těžký vstup</li>
+    <li>Delší a dražší logistika, komplikovanější vratky</li>
+    <li>Nízká online útrata za módu na obyvatele</li>
+    <li>Nulový existující signál — vstup na zelené louce</li>
+  </ul>
+</div>
+
+<div class="country-card">
+  <div class="country-head"><span class="country-name">Maďarsko</span><span class="country-score">Skóre 26/55 · #7</span></div>
   <div class="country-meta">9,6 mil. obyvatel · forint · DPH 27 % · vratkovost ~15–20 % · GSC signál 230 prokliků</div>
   <div class="pm-title plus">Plusy</div>
   <ul class="pm plus">
@@ -354,30 +379,9 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); font-size:
   <ul class="pm minus">
     <li>Nejvyšší DPH v EU (27 %) — o 6 p. b. horší marže než v ČR při stejné koncové ceně</li>
     <li>Maďarština — nejdražší překlady i servis, nulová přenositelnost</li>
-    <li>Forint kolísá — kurzové riziko v cenotvorbě</li>
-    <li>Nižší kupní síla, tlak na nízké ceny</li>
+    <li>Silný podíl dobírky + kolísající forint — kurzové riziko v cenotvorbě</li>
+    <li>Nižší kupní síla i online útrata za módu, tlak na nízké ceny</li>
     <li>Prakticky nulový existující signál</li>
-  </ul>
-</div>
-
-<div class="country-card">
-  <div class="country-head"><span class="country-name">Německo</span><span class="country-score">Skóre 22/45 · #7</span></div>
-  <div class="country-meta">84 mil. obyvatel · euro · DPH 19 % · vratkovost 40–50 % · GSC signál 2 601 prokliků</div>
-  <div class="pm-title plus">Plusy</div>
-  <ul class="pm plus">
-    <li>Největší kupní síla a e-commerce trh v EU</li>
-    <li>Nejnižší DPH ze všech kandidátů (19 %) — +2 p. b. marže vs. ČR</li>
-    <li>Nejsilnější existující signál — česká diaspora už dnes nakupuje</li>
-    <li>Idealo a silný srovnávačový ekosystém</li>
-    <li>Klient už má zkušenost s DE trhem přes jiné projekty (i-prema)</li>
-  </ul>
-  <div class="pm-title minus">Mínusy</div>
-  <ul class="pm minus">
-    <li>Nejtvrdší konkurence — Zalando, About You, Bonprix na domácí půdě</li>
-    <li>Vratkovost módy v DE nejvyšší v EU (40–50 %) — zabiják marže</li>
-    <li>Právní náročnost: Verpackungsgesetz, impressum, spotřebitelské právo</li>
-    <li>Nejdražší CPM/CPC ze všech kandidátů</li>
-    <li>Perfektní němčina nutná všude — web, servis, právní texty</li>
   </ul>
 </div>
 
